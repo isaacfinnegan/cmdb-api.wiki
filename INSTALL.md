@@ -19,7 +19,8 @@ DBI  (and appropriate supporting DBD module.  CMDB has primarily been developed 
 INSTALL
 * Unpack the distribution into the directory you would like.  The apache config will define the API paths, so it is not recommended to put this into your web file tree.
 
-* Load the initial DB schema (currently tested only against mysql) file `initial_schema.sql`
+* Load the initial DB schema (currently tested only against mysql) 
+** file `initial_schema.sql`
 
 * Copy the apache config file `cmdb_api_httpd.conf` into place: Debian,Ubuntu,OSX: `/etc/apache2/other/`, Redhat,CentOS: `/etc/httpd/conf.d/`
 ** adjust the apache config file `cmdb_api_httpd.conf` to match your system. This may include the following:
