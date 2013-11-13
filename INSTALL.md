@@ -23,7 +23,7 @@ INSTALL
  * file `initial_schema.sql`
 
 * Copy the apache config file `cmdb_api_httpd.conf` into place: Debian,Ubuntu,OSX: `/etc/apache2/other/`, Redhat,CentOS: `/etc/httpd/conf.d/`
-* * adjust the apache config file `cmdb_api_httpd.conf` to match your system. This may include the following:
+ * adjust the apache config file `cmdb_api_httpd.conf` to match your system. This may include the following:
 * * * auth config: the CMDB relies on httpd to manage the user auth for authentication
 * * * install file paths: the default assumed file path for the cmdb api is `/var/www/cmdb_api/`
 * * * module paths: the mod_perl module and libapreq2 (Apache2::Request) apache modules should point to the correct location
