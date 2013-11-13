@@ -20,13 +20,13 @@ INSTALL
 * Unpack the distribution into the directory you would like.  The apache config will define the API paths, so it is not recommended to put this into your web file tree.
 
 * Load the initial DB schema (currently tested only against mysql) 
-** file `initial_schema.sql`
+* * file `initial_schema.sql`
 
 * Copy the apache config file `cmdb_api_httpd.conf` into place: Debian,Ubuntu,OSX: `/etc/apache2/other/`, Redhat,CentOS: `/etc/httpd/conf.d/`
-** adjust the apache config file `cmdb_api_httpd.conf` to match your system. This may include the following:
-*** auth config: the CMDB relies on httpd to manage the user auth for authentication
-*** install file paths: the default assumed file path for the cmdb api is `/var/www/cmdb_api/`
-*** module paths: the mod_perl module and libapreq2 (Apache2::Request) apache modules should point to the correct location
+* * adjust the apache config file `cmdb_api_httpd.conf` to match your system. This may include the following:
+* * * auth config: the CMDB relies on httpd to manage the user auth for authentication
+* * * install file paths: the default assumed file path for the cmdb api is `/var/www/cmdb_api/`
+* * * module paths: the mod_perl module and libapreq2 (Apache2::Request) apache modules should point to the correct location
 * Copy the htpasswd file into `/etc`. The location and usage of this file can be changed by adjusting the `cmdb_api_httpd.conf` appropriately.
  
 * Restart apache
