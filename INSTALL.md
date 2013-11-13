@@ -6,21 +6,24 @@ The following software is required to be installed prior to attempting to run th
 optconfig: https://github.com/proofpoint/optconfig
 
 and any perl modules:
-Apache2::Request (libapreq2)
-Apache2::RequestRec
-Log::Log4perl
-JSON
-XML::Parser
-XML::Simple
-Date::Manip
-Apache::DBI
-DBI  (and appropriate supporting DBD module.  CMDB has primarily been developed and tested against mysql)
+* Apache2::Request (libapreq2)
+* Apache2::RequestRec
+* Log::Log4perl
+* JSON
+* XML::Parser
+* XML::Simple
+* Date::Manip
+* Apache::DBI
+* DBI  (and appropriate supporting DBD module.  CMDB has primarily been developed and tested against mysql)
 
 INSTALL
 * Unpack the distribution into the directory you would like.  The apache config will define the API paths, so it is not recommended to put this into your web file tree.
 
 * Load the initial DB schema (currently tested only against mysql) 
- * file `initial_schema.sql`
+ * create a database
+ * load the schema into your database with file `initial_schema.sql`
+ * update the cmdb_api.conf 'database' value with the name you used  (default: cmdb)
+ * update the cmdb_api.conf with the correct db host (default: localhost)
 
 * Copy the apache config file `cmdb_api_httpd.conf` into place: Debian,Ubuntu,OSX: `/etc/apache2/other/`, Redhat,CentOS: `/etc/httpd/conf.d/`
  * adjust the apache config file `cmdb_api_httpd.conf` to match your system. This may include the following:
@@ -33,4 +36,3 @@ INSTALL
 * Restart apache
 
 * test by loading:  `http://yourserver/cmdb_api/v1/?lexicon=1`
-
