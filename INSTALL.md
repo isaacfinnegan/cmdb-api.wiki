@@ -32,6 +32,8 @@ INSTALL
    * module paths: the mod_perl module and libapreq2 (Apache2::Request) apache modules should point to the correct location
 * Copy the htpasswd file into `/etc`. The location and usage of this file can be changed by adjusting the `cmdb_api_httpd.conf` appropriately.
 * Copy the cmdb config file (cmdb_api.conf) into `/opt/pptools/etc/`
+
+* Edit the `init.pl` file to make sure the install path is correct
  
 * Restart apache
 
