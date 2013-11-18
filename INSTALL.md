@@ -21,6 +21,8 @@ INSTALL
 
 * Load the initial DB schema (currently tested only against mysql) 
  * create a database
+ * create a user and grant it select,insert,update privileges on all tables in this database
+ * update the cmdb_api.conf file to reflect the user credentials that you just created
  * load the schema into your database with file `initial_schema.sql`
  * update the cmdb_api.conf 'database' value with the name you used  (default: cmdb)
  * update the cmdb_api.conf with the correct db host (default: localhost)
