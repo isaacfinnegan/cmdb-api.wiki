@@ -24,6 +24,7 @@ INSTALL
  * load the schema into your database with file `initial_schema.sql`
  * update the cmdb_api.conf 'database' value with the name you used  (default: cmdb)
  * update the cmdb_api.conf with the correct db host (default: localhost)
+ * update the cmdb_api.conf with the correct location of the log4perl.conf file
 
 * Copy the apache config file `cmdb_api_httpd.conf` into place: Debian,Ubuntu,OSX: `/etc/apache2/other/`, Redhat,CentOS: `/etc/httpd/conf.d/`
  * adjust the apache config file `cmdb_api_httpd.conf` to match your system. This may include the following:
@@ -34,6 +35,9 @@ INSTALL
 * Copy the cmdb config file (cmdb_api.conf) into `/opt/pptools/etc/`
 
 * Edit the `init.pl` file to make sure the install path is correct
+
+* Edit the log4perl.conf to point to the location where you would like the cmdb log file. 
+ * touch the logfile defined in the log4perl.conf
  
 * Restart apache
 
