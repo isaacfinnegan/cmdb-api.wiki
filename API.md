@@ -1,5 +1,5 @@
 ## Content
-* [Schema](#schema)
+* [Schema](API#schema)
 
 ## Intro
 There are three categories of URL endpoints that the API provides:
