@@ -1,11 +1,11 @@
-## Content
+### Content
 * [Schema](API#schema)
 * [Create](API#create)
 * [Update/Edit](API#update)
 * [Reading/Searching](API#reading-or-finding-a-entity)
 
 
-## Intro
+### Intro
 There are three categories of URL endpoints that the API provides:
 * device (or system) entity
 * generic entity
@@ -18,7 +18,7 @@ The CMDB API attempts to be restful as an HTTP REST API. The API currently only 
 
 Authentication is handled by the underlying apache config.  If auth has been enabled (should have been) then all URL endpoints (except for trafficcontrol) require basic authentication. 
 
-## Schema
+### Schema
 
 The schema provided by the API can be viewed by hitting the following URL:
 `/cmdb_api/v1/?lexicon=1`
@@ -28,7 +28,7 @@ To view a list of entities, access `/cmdb_api/v1/?help=1`
 Further, you can then for each entity, access the entity schema by appending ?help=1 to the resource location:
 `/cmdb_api/v1/system?help=1`
 
-## Device (system) & generic entity API
+### Device (system) & generic entity API
 
 ### Create
 
