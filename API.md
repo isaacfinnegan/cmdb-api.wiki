@@ -193,3 +193,22 @@ a regex search
    }
 ]
 ```
+
+### Special APIs
+
+### currentUser
+
+**Description:** The currentUser api simply returns information about the currently authenticated user. This API is used by the cmdb-ui.
+**Request:** `GET /cmdb_api/v1/currentUser/`
+
+**Example:**
+```
+{
+   "sshkey" : "",
+   "groups" : "Admin",
+   "systemuser" : "0",
+   "writeaccess" : "1",
+   "username" : "admin"
+}
+```
+
