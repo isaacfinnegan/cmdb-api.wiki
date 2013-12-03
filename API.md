@@ -31,20 +31,102 @@ Further, you can then for each entity, access the entity schema by appending ?he
 
 **Example:** 
 ```    
-curl -v -uusername:password http://localhost/cmdb_api/v1/system/ \ 
+curl -v -uusername:password -XPOST http://localhost/cmdb_api/v1/system/ \ 
 -d'{"fqdn":"test3.example.com","ipaddress":"10.10.10.12","macaddress":"00:16:3e:00:4e:98"}'
 ```
-The response will contain a header entry, Location, with the URL to the newly created resource:
+The HTTP 201 response will contain a header entry, Location, with the URL to the newly created resource:
 
 ```
-HTTP/1.1 201 Created
-Date: Tue, 03 Dec 2013 16:36:39 GMT
-Location: /cmdb_api/v1/system/test3.example.com
-Content-Length: 0
-Content-Type: text/plain 
+> POST /cmdb_api/v1/system/ HTTP/1.1
+> Authorization: Basic XXX=
+> User-Agent: curl/7.30.0
+> Host: localhost
+> Accept: */*
+> Content-Length: 87
+> Content-Type: application/x-www-form-urlencoded
+> 
+* upload completely sent off: 87 out of 87 bytes
+< HTTP/1.1 201 Created
+< Date: Tue, 03 Dec 2013 16:36:39 GMT
+< Location: /cmdb_api/v1/system/test3.example.com
+< Content-Length: 0
+< Content-Type: text/plain
 ```
 ***
 
+### Update
 
+**Description:** Update an entity by PUT'ing to the URL resource of the entity, including the data (JSON encoded) in the body of the PUT.
 
+**Request:** `PUT /cmdb_api/v1/<ENTITY>/<KEY>`
 
+**Example:** 
+```
+curl -v -uusername:password -XPUT http://localhost/cmdb_api/v1/system/test3.example.com \
+-d '{"ipaddress":"110.110.110.12","note":"system recently moved to new subnet"}'
+```
+
+The HTTP 200 response will contain the resource as would be returned with a GET. (the output below has been truncated)
+```
+> PUT /cmdb_api/v1/system/test3.example.com HTTP/1.1
+> Authorization: Basic XXX=
+> User-Agent: curl/7.30.0
+> Host: localhost
+> Accept: */*
+> Content-Length: 75
+> Content-Type: application/x-www-form-urlencoded
+> 
+* upload completely sent off: 75 out of 75 bytes
+< HTTP/1.1 200 OK
+< Date: Tue, 03 Dec 2013 17:06:05 GMT
+< Transfer-Encoding: chunked
+< Content-Type: application/json
+< 
+{
+   "serial_number" : null,
+   "fqdn" : "test3.example.com",
+   "macaddress" : "00:16:3e:00:4e:98",
+   "inventory_component_type" : "system",
+   "virtual" : null,
+   "data_center_code" : null,
+   "status" : "idle",
+   "date_created" : "0000-00-00 00:00:00",
+   "date_modified" : "2013-12-03 09:06:05",
+   "ipaddress" : "110.110.110.12",
+}
+```
+
+### Reading or finding a entity
+
+**Description:** The REST endpoint for accessing a resource or searching for resources is the same entity endpoint used for update operations.  To search for a resource, you add URL query parameters to the URL. Any attribute can be searched against, using wildcards or one of the following operators: 
+* =   equals, wildcards (*) are multicharacter matching
+* !=  not equals
+* >  greater than, works with numbers and dates (using mysql date string formats)
+* < less then
+* ~ regex match (uses mysql RLIKE)
+* !~ not regex match (uses mysql NOT RLIKE)
+
+All search parameters are AND ed together. This mostly means that OR searching is not possible. But you can use the regex search with | (pipe) character to OR search against a single attribute.  Additionally, you can only search against an attribute once.  So `?notes=*moved*&notes=*datacenter*` will not work.
+
+**Request:** `GET /cmdb_api/v1/<ENTITY>/<KEY>` OR `GET /cmdb_api/v1/<ENTITY>/?<SEARCH PARAMS>`
+ 
+**Example:** 
+`curl -v -uusername:password -XGET http://localhost/cmdb_api/v1/system/test3.example.com`
+
+Returns the resource:
+```
+{
+   "serial_number" : null,
+   "fqdn" : "test3.example.com",
+   "macaddress" : "00:16:3e:00:4e:98",
+   "inventory_component_type" : "system",
+   "virtual" : null,
+   "data_center_code" : null,
+   "status" : "idle",
+   "date_created" : "0000-00-00 00:00:00",
+   "date_modified" : "2013-12-03 09:06:05",
+   "ipaddress" : "110.110.110.12",
+}
+```
+
+Searching
