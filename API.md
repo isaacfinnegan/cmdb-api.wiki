@@ -1,5 +1,9 @@
 ## Content
 * [Schema](API#schema)
+* [Create](API#create)
+* [Update/Edit](API#update)
+* [Reading/Searching](API#reading-or-finding-a-entity)
+
 
 ## Intro
 There are three categories of URL endpoints that the API provides:
