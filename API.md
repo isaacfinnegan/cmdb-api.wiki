@@ -23,10 +23,12 @@ Further, you can then for each entity, access the entity schema by appending ?he
 
 ## Device (system) & generic entity API
 
-### Creating
+### Create
 
-To create a new device or entity of any type perform a POST to the URL endpoint for that entity, including the data (JSON encoded) in the body of the POST.  Any and all attributes of the resource can be included in the POST body. (however, if date_created or date_modified are included, they will be ignored)
-Example:
+---
+**Description:** To create a new device or entity of any type perform a POST to the URL endpoint for that entity, including the data (JSON encoded) in the body of the POST.  Any and all attributes of the resource can be included in the POST body. (however, if date_created or date_modified are included, they will be ignored)
+---
+**Example:**
 ```    
 curl -v -uusername:password http://localhost/cmdb_api/v1/system/ \ 
 -d'{"fqdn":"test3.example.com","ipaddress":"10.10.10.12","macaddress":"00:16:3e:00:4e:98"}'
@@ -40,6 +42,5 @@ Location: /cmdb_api/v1/system/test3.example.com
 Content-Length: 0
 Content-Type: text/plain 
 ```
-
-
+---
 
