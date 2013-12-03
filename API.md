@@ -248,3 +248,20 @@ a new record has been created and the fqdn of the new record is returned. additi
 ]
 
 ```
+
+### fact (TrafficControl)
+
+**Description:** The trafficcontrol interface is a special non-authenticated API for use by automation to POST system/device data to the CMDB without requiring any understanding of the resources or whether or not a resource already exists in the CMDB.
+
+**Request:** `POST /cmdb_api/v1/fact`
+
+**Example:**
+
+
+### environments  TBD NEED MORE DOC
+
+**Descriptions:** The environments API is a special hierarchal environments/services data API to facilitate a multi dimensional inherited data structure that was designed to be used for non-system service data. This was initially used to manage abstract data management of service configuration information to feed Puppet.
+
+**Request:**
+
+**Example:**
