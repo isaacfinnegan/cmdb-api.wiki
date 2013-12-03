@@ -28,10 +28,9 @@ Example:
 `curl -v -uusername:password http://localhost/cmdb_api/v1/system/ -d '{"fqdn":"test3.example.com","ipaddress":"10.10.10.12","macaddress":"00:16:3e:00:4e:98"}'`
 
 The response will contain a header entry, Location, with the URL to the newly created resource:
-`
-    HTTP/1.1 201 Created
-    Date: Tue, 03 Dec 2013 16:36:39 GMT
-    Location: /cmdb_api/v1/system/test3.example.com
-    Content-Length: 0
-    Content-Type: text/plain 
-`
+
+     HTTP/1.1 201 Created
+     Date: Tue, 03 Dec 2013 16:36:39 GMT
+     Location: /cmdb_api/v1/system/test3.example.com
+     Content-Length: 0
+     Content-Type: text/plain 
