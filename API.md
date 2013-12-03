@@ -110,8 +110,8 @@ All search parameters are AND ed together. This mostly means that OR searching i
 
 **Request:** `GET /cmdb_api/v1/<ENTITY>/<KEY>` OR `GET /cmdb_api/v1/<ENTITY>/?<SEARCH PARAMS>`
  
-**Example:** 
-`curl -v -uusername:password -XGET http://localhost/cmdb_api/v1/system/test3.example.com`
+**Example:**   (objects returned have been truncated)
+`curl -uusername:password -XGET http://localhost/cmdb_api/v1/system/test3.example.com`
 
 Returns the resource:
 ```
@@ -130,3 +130,55 @@ Returns the resource:
 ```
 
 Searching
+`curl -uusername:password -XGET http://localhost/cmdb_api/v1/system/?fqdn=test3.example.com`
+
+```
+[
+ {
+   "serial_number" : null,
+   "fqdn" : "test3.example.com",
+   "macaddress" : "00:16:3e:00:4e:98",
+   "inventory_component_type" : "system",
+   "virtual" : null,
+   "data_center_code" : null,
+   "status" : "idle",
+   "date_created" : "0000-00-00 00:00:00",
+   "date_modified" : "2013-12-03 09:06:05",
+   "ipaddress" : "110.110.110.12",
+ }
+]
+```
+`curl -uusername:password -XGET http://localhost/cmdb_api/v1/system/?fqdn=test3333.example.com`
+
+```
+
+[]
+
+```
+`curl -uusername:password -XGET http://localhost/cmdb_api/v1/system/?fqdn~test[2|3]`
+
+```
+[
+   {
+      "serial_number" : null,
+      "fqdn" : "test2.example.com",
+      "macaddress" : "00:16:3e:00:4e:99",
+      "inventory_component_type" : "system",
+      "virtual" : null,
+      "status" : "idle",
+      "date_modified" : "2013-12-03 08:36:03",
+      "ipaddress" : "10.10.10.11"
+   },
+   {
+      "serial_number" : null,
+      "fqdn" : "test3.example.com",
+      "macaddress" : "00:16:3e:00:4e:98",
+      "inventory_component_type" : "system",
+      "virtual" : null,
+      "status" : "idle",
+      "date_created" : "0000-00-00 00:00:00",
+      "date_modified" : "2013-12-03 09:06:05",
+      "ipaddress" : "110.110.110.12"
+   }
+]
+```
