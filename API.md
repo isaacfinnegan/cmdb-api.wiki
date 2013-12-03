@@ -148,6 +148,8 @@ Searching
  }
 ]
 ```
+
+a search that will return no resources
 `curl -uusername:password -XGET http://localhost/cmdb_api/v1/system/?fqdn=test3333.example.com`
 
 ```
@@ -155,6 +157,8 @@ Searching
 []
 
 ```
+
+a regex search
 `curl -uusername:password -XGET http://localhost/cmdb_api/v1/system/?fqdn~test[2|3]`
 
 ```
