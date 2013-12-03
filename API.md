@@ -9,6 +9,29 @@ The CMDB API attempts to be restful as an HTTP REST API. The API currently only 
 * PUT: for idempotent edit operations on a resource.  Must be accessed via the full URL resource endpoint with key. ( `/cmdb_api/v1/system/webserver01.exmple.com` )
 * POST: for non-idempotent create operations of the endpoint resource type 
 
+## Schema
+
+The schema provided by the API can be viewed by hitting the following URL:
+`/cmdb_api/v1/?lexicon=1`
+
+The output from this URL will include the full schema, including all entities and their attributes.
+To view a list of entities, access `/cmdb_api/v1/?help=1`
+Further, you can then for each entity, access the entity schema by appending ?help=1 to the resource location:
+`/cmdb_api/v1/system?help=1`
+
 ## Device (system) & generic entity API
 
+### Creating
 
+To create a new device or entity of any type perform a POST to the URL endpoint for that entity, including the data (JSON encoded) in the body of the POST.
+Example:
+`curl -v -uusername:password http://localhost/cmdb_api/v1/system/ -d '{"fqdn":"test3.example.com","ipaddress":"10.10.10.12","macaddress":"00:16:3e:00:4e:98"}'`
+
+The response will contain a header entry, Location, with the URL to the newly created resource:
+`< HTTP/1.1 201 Created
+< Date: Tue, 03 Dec 2013 16:36:39 GMT
+< Location: /cmdb_api/v1/system/test3.example.com
+< Content-Length: 0
+< Content-Type: text/plain
+< 
+`
