@@ -3,6 +3,7 @@
 * [Create](API#create)
 * [Update/Edit](API#update)
 * [Reading/Searching](API#reading-or-finding-a-entity)
+* [Special APIs](API#special-apis)
 
 
 ### Intro
@@ -211,4 +212,20 @@ a regex search
    "username" : "admin"
 }
 ```
+
+### pcmsystemname
+
+**Description:**  pcmsystemname is an API primarily to server for provisioning. Using the `prism_domain` defined in the cmdb_api.conf, the API will find or create a new system/device entry and returns the name.  The naming scheme is simply an 8 character name based on auto-incrementing and the domain specified.
+
+**Request:** `GET /pcmsystemname/<SERIAL NUMBER>`
+
+**Example:** 
+`curl -v -uuseranme:password 'http://localhost/cmdb_api/v1/pcmsystemname/12345'`
+
+```
+{
+   "fqdn" : "m0000150.example.com"
+}
+```
+
 
