@@ -1,3 +1,6 @@
+## Content
+* [Schema](#schema)
+
 ## Intro
 There are three categories of URL endpoints that the API provides:
 * device (or system) entity
