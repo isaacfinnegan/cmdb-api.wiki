@@ -1,4 +1,3 @@
-
 ## Intro
 There are three categories of URL endpoints that the API provides:
 * device (or system) entity
@@ -9,6 +8,8 @@ The CMDB API attempts to be restful as an HTTP REST API. The API currently only 
 * GET: returns resource or array of resources.  The resource is returned directly when accessed using the key and the URL endpoint.  When URL search parameters are used, an array of resources is returned, even if one or zero resources match the search criteria.  An array of all resources is also returned when access the resource endpoint without a key.
 * PUT: for idempotent edit operations on a resource.  Must be accessed via the full URL resource endpoint with key. ( `/cmdb_api/v1/system/webserver01.exmple.com` )
 * POST: for non-idempotent create operations of the endpoint resource type 
+
+Authentication is handled by the underlying apache config.  If auth has been enabled (should have been) then all URL endpoints (except for trafficcontrol) require basic authentication. 
 
 ## Schema
 
@@ -24,7 +25,7 @@ Further, you can then for each entity, access the entity schema by appending ?he
 
 ### Creating
 
-To create a new device or entity of any type perform a POST to the URL endpoint for that entity, including the data (JSON encoded) in the body of the POST.
+To create a new device or entity of any type perform a POST to the URL endpoint for that entity, including the data (JSON encoded) in the body of the POST.  Any and all attributes of the resource can be included in the POST body. (however, if date_created or date_modified are included, they will be ignored)
 Example:
 ```    
 curl -v -uusername:password http://localhost/cmdb_api/v1/system/ \ 
@@ -39,3 +40,6 @@ Location: /cmdb_api/v1/system/test3.example.com
 Content-Length: 0
 Content-Type: text/plain 
 ```
+
+
+
