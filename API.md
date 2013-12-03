@@ -215,17 +215,36 @@ a regex search
 
 ### pcmsystemname
 
-**Description:**  pcmsystemname is an API primarily to server for provisioning. Using the `prism_domain` defined in the cmdb_api.conf, the API will find or create a new system/device entry and returns the name.  The naming scheme is simply an 8 character name based on auto-incrementing and the domain specified.
+**Description:**  pcmsystemname is an API primarily to server for provisioning of device/system resources. Using the `prism_domain` defined in the cmdb_api.conf, the API will find or create a new system/device entry and returns the name.  The naming scheme is simply an 8 character name based on auto-incrementing and the domain specified.
 
 **Request:** `GET /pcmsystemname/<SERIAL NUMBER>`
 
 **Example:** 
 `curl -v -uuseranme:password 'http://localhost/cmdb_api/v1/pcmsystemname/12345'`
 
+a new record has been created and the fqdn of the new record is returned. additional calls to the URL will result in the same output, with no new records being created.
 ```
 {
    "fqdn" : "m0000150.example.com"
 }
 ```
 
+### column_lkup
 
+**Description:**  This API serves as a utility to return a unique set of values for an attribute of a given resource.
+
+**Request:** `GET /cmdb_api/v1/column_lkup/<ENTITY>/<ATTRIBUTE>`
+
+**Example:**
+`http://localhost/cmdb_api/v1/column_lkup/system/manufacturer`
+
+```
+
+[
+   "Dell",
+   "HP",
+   "iXsystems",
+   "Supermicro"
+]
+
+```
