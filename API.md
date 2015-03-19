@@ -213,11 +213,11 @@ a regex search
 }
 ```
 
-### pcmsystemname
+### nccsystemname
 
-**Description:**  pcmsystemname is an API primarily to server for provisioning of device/system resources. Using the `prism_domain` defined in the cmdb_api.conf, the API will find or create a new system/device entry and returns the name.  The naming scheme is simply an 8 character name based on auto-incrementing and the domain specified.
+**Description:**  nccsystemname is an API primarily to server for provisioning of device/system resources. Using the `prism_domain` defined in the cmdb_api.conf, the API will find or create a new system/device entry and returns the name.  The naming scheme is simply an 8 character name based on auto-incrementing and the domain specified.
 
-**Request:** `GET /pcmsystemname/<SERIAL NUMBER>`
+**Request:** `GET /nccsystemname/<SERIAL NUMBER>`
 
 **Example:** 
 `curl -v -uuseranme:password 'http://localhost/cmdb_api/v1/pcmsystemname/12345'`
